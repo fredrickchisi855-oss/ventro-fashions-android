@@ -1,0 +1,11 @@
+name = "ventro-fashions-api"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ventro-fashions"
+database_id = "bed210b6-ff75-458b-9b4f-f4380406f911"
+
+[vars]
+ALLOWED_ORIGIN = "*"
