@@ -1,0 +1,1 @@
+VENTRO FASHIONS Android source upload is being prepared. The complete project archive will be added in a follow-up commit.
