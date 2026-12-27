@@ -14,22 +14,35 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          test -f VentroFashions_Complete_Source_Pass.zip
+          unzip -q VentroFashions_Complete_Source_Pass.zip -d .
+          test -f ventro_work/settings.gradle.kts
+          test -f ventro_work/app/build.gradle.kts
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
+
       - name: Build debug APK
+        working-directory: ventro_work
         run: gradle --no-daemon :app:assembleDebug
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: ventro-fashions-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: ventro_work/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
