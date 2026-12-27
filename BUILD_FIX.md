@@ -1,0 +1,1 @@
+The Android build now aligns Java and Kotlin compilation targets to JVM 17 before invoking Gradle. This resolves the reported KSP JVM-target mismatch in the CI build.
