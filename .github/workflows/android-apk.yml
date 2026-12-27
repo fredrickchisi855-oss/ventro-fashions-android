@@ -15,12 +15,30 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Extract Android project
+      - name: Extract Android project and align JVM targets
         run: |
           test -f VentroFashions_Complete_Source_Pass.zip
           unzip -q VentroFashions_Complete_Source_Pass.zip -d .
           test -f ventro_work/settings.gradle.kts
           test -f ventro_work/app/build.gradle.kts
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("ventro_work/app/build.gradle.kts")
+          s = p.read_text()
+          if "targetCompatibility = JavaVersion.VERSION_17" not in s:
+              s = s.replace(
+                  "    buildFeatures { compose = true }",
+                  """    compileOptions {
+                      sourceCompatibility = JavaVersion.VERSION_17
+                      targetCompatibility = JavaVersion.VERSION_17
+                  }
+                  kotlinOptions {
+                      jvmTarget = "17"
+                  }
+                  buildFeatures { compose = true }"""
+              )
+              p.write_text(s)
+          assert "targetCompatibility = JavaVersion.VERSION_17" in p.read_text()
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
